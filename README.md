@@ -34,7 +34,7 @@ Run the installer as a regular user. Follow the prompts to install build depende
 curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install | bash -s -- -b linux/tspi-4m-261127 -m github
 ```
 
-> 中国用户访问 GitHub 不稳定时，确认对应分支已同步至 Gitee 后，可将 `-m github` 替换为 `-m gitee`。
+> 中国用户网络访问 GitHub 不稳定时，将 `-m github` 替换为 `-m gitee` 即可走 Gitee 镜像。
 
 ---
 
@@ -119,7 +119,7 @@ repo init -u https://github.com/jlckfb/TaishanPi-manifests.git -b linux/tspi-4m-
 repo sync -c --no-clone-bundle -j4
 ```
 
-> 确认对应分支已同步至 Gitee 后，可将 `repo init -u` 后的 URL 替换为 `https://gitee.com/taishanpi/TaishanPi-manifests.git`。
+> 中国用户可将 `repo init -u` 后的 URL 替换为 `https://gitee.com/taishanpi/TaishanPi-manifests.git`。
 
 ### 3. Fetch LFS files (if needed)
 
