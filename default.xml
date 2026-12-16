@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <manifest>
   <remote name="cnb" fetch="https://cnb.cool/TaishanPi-4-Rockchip-Linux" />
-  <default remote="cnb" revision="tspi-4m-Linux-261127" sync-j="4" />
+  <default remote="cnb" revision="tspi-4-Linux-261127" sync-j="4" />
   <project name="external.security.rk_tee_user" path="external/security/rk_tee_user" clone-depth="1" />
   <project name="u-boot" path="u-boot" clone-depth="1" />
   <project name="app.lvgl_demo" path="app/lvgl_demo" clone-depth="1" />

@@ -16,7 +16,7 @@ SDK_DIR="$PWD/TaishanPi-4-Linux"
 MANIFEST_BRANCH="linux/tspi-4-261127"
 MANIFEST_URL="${TSPI_MANIFEST_URL:-https://github.com/jlckfb/TaishanPi-manifests.git}"
 # CNB project branches are separate from the manifest branch.
-SOURCE_BRANCH="tspi-4m-Linux-261127"
+SOURCE_BRANCH="tspi-4-Linux-261127"
 LOG_FILE=$(mktemp /tmp/taishanpi4m-install-XXXXXXXX.log)
 WORK_DIR=$(mktemp -d)
 CURRENT_STAGE="Startup"
