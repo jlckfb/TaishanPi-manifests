@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="cnb" fetch="https://cnb.cool/TaishanPi-4-Rockchip-Linux" />
+  <default remote="cnb" revision="tspi-4m-Linux-261127" sync-j="4" />
+  <project name="external.security.rk_tee_user" path="external/security/rk_tee_user" clone-depth="1" />
+  <project name="u-boot" path="u-boot" clone-depth="1" />
+  <project name="app.lvgl_demo" path="app/lvgl_demo" clone-depth="1" />
+  <project name="app.rkpartybox" path="app/rkpartybox" clone-depth="1" />
+  <project name="app.ipcweb-backend" path="app/ipcweb-backend" clone-depth="1" />
+  <project name="docs" path="docs" clone-depth="1">
+    <linkfile src="licenses/LICENSE" dest="Copyright_Statement.md" />
+  </project>
+  <project name="docs.cn" path="docs/cn" clone-depth="1">
+    <linkfile src="Rockchip_Developer_Guide_Linux_Software_CN.pdf" dest="docs/cn/RK3588/Rockchip_Developer_Guide_Linux_Software_CN.pdf" />
+  </project>
+  <project name="docs.en" path="docs/en" clone-depth="1">
+    <linkfile src="Rockchip_Developer_Guide_Linux_Software_EN.pdf" dest="docs/en/RK3588/Rockchip_Developer_Guide_Linux_Software_EN.pdf" />
+  </project>
+  <project name="docs.cn.RK3588" path="docs/cn/RK3588" clone-depth="1" />
+  <project name="docs.en.RK3588" path="docs/en/RK3588" clone-depth="1" />
+  <project name="app.rkadk" path="app/rkadk" clone-depth="1" />
+  <project name="yocto.build.conf" path="yocto/build/conf" clone-depth="1" />
+  <project name="buildroot" path="buildroot" clone-depth="1" />
+  <project name="debian" path="debian" clone-depth="1" />
+  <project name="device.rockchip" path="device/rockchip" clone-depth="1">
+    <linkfile src="common/scripts/build.sh" dest="build.sh" />
+    <linkfile src="common/Makefile" dest="Makefile" />
+    <linkfile src="common/scripts/rkflash.sh" dest="rkflash.sh" />
+  </project>
+  <project name="external.drm-cursor" path="external/drm-cursor" clone-depth="1" />
+  <project name="external.alsa-config" path="external/alsa-config" clone-depth="1" />
+  <project name="external.camera_engine_rkaiq" path="external/camera_engine_rkaiq" clone-depth="1" />
+  <project name="external.chromium" path="external/chromium" clone-depth="1" />
+  <project name="external.common_algorithm" path="external/common_algorithm" clone-depth="1" />
+  <project name="external.dpdk" path="external/dpdk" clone-depth="1" />
+  <project name="external.ethercat_igh" path="external/ethercat_igh" clone-depth="1" />
+  <project name="external.minilogger" path="external/minilogger" clone-depth="1" />
+  <project name="external.rk_pcba_test" path="external/rk_pcba_test" clone-depth="1" />
+  <project name="external.rktoolkit" path="external/rktoolkit" clone-depth="1" />
+  <project name="external.rkupdate" path="external/rkupdate" clone-depth="1" />
+  <project name="external.rkwifibt" path="external/rkwifibt" clone-depth="1" />
+  <project name="external.rkwifibt-app" path="external/rkwifibt-app" clone-depth="1" />
+  <project name="external.rockit_uvc" path="external/rockit_uvc" clone-depth="1" />
+  <project name="external.uac_app" path="external/uac_app" clone-depth="1" />
+  <project name="external.uvc_app" path="external/uvc_app" clone-depth="1" />
+  <project name="external.gstreamer-rockchip" path="external/gstreamer-rockchip" clone-depth="1" />
+  <project name="app.rkipc" path="app/rkipc" clone-depth="1" />
+  <project name="external.avs" path="external/avs" clone-depth="1" />
+  <project name="external.iva" path="external/iva" clone-depth="1" />
+  <project name="external.samples" path="external/samples" clone-depth="1" />
+  <project name="external.libmali" path="external/libmali" clone-depth="1" />
+  <project name="external.linux-rga" path="external/linux-rga" clone-depth="1" />
+  <project name="yocto.meta-browser" path="yocto/meta-browser" clone-depth="1" />
+  <project name="yocto.meta-clang" path="yocto/meta-clang" clone-depth="1" />
+  <project name="yocto.meta-openembedded" path="yocto/meta-openembedded" clone-depth="1" />
+  <project name="yocto.meta-lts-mixins" path="yocto/meta-lts-mixins" clone-depth="1" />
+  <project name="yocto.poky" path="yocto/poky" clone-depth="1">
+    <linkfile src="scripts" dest="yocto/scripts" />
+    <linkfile src="bitbake" dest="yocto/bitbake" />
+    <linkfile src="meta-poky" dest="yocto/meta-poky" />
+    <linkfile src=".templateconf" dest="yocto/.templateconf" />
+    <linkfile src="oe-init-build-env" dest="yocto/oe-init-build-env" />
+  </project>
+  <project name="external.recovery" path="external/recovery" clone-depth="1" />
+  <project name="external.rkfsmk" path="external/rkfsmk" clone-depth="1" />
+  <project name="external.rockchip-test" path="external/rockchip-test" clone-depth="1" />
+  <project name="external.rockit" path="external/rockit" clone-depth="1">
+    <linkfile src="." dest="rtos/bsp/rockchip/common/drivers/rockit" />
+  </project>
+  <project name="external.security.bin" path="external/security/bin" clone-depth="1" />
+  <project name="tools" path="tools" clone-depth="1" />
+  <project name="external.xserver" path="external/xserver" clone-depth="1" />
+  <project name="yocto.meta-rockchip" path="yocto/meta-rockchip" clone-depth="1" />
+  <project name="live-build" path="live-build" clone-depth="1" />
+  <project name="kernel-6.1" path="kernel-6.1" clone-depth="1">
+    <linkfile src="." dest="kernel" />
+  </project>
+  <project name="external.security.librkcrypto" path="external/security/librkcrypto" clone-depth="1" />
+  <project name="hal" path="hal" clone-depth="1">
+    <linkfile src="." dest="rtos/bsp/rockchip/common/hal" />
+  </project>
+  <project name="hal.applications" path="hal/applications" clone-depth="1" />
+  <project name="hal.board" path="hal/board" clone-depth="1" />
+  <project name="hal.middleware" path="hal/middleware" clone-depth="1" />
+  <project name="hal.test" path="hal/test" clone-depth="1" />
+  <project name="external.mpp" path="external/mpp" clone-depth="1" />
+  <project name="prebuilts.arm-gnu-toolchain-13.2-aarch64-none-elf" path="prebuilts/gcc/linux-x86/aarch64/arm-gnu-toolchain-13.2.Rel1-x86_64-aarch64-none-elf" clone-depth="1" />
+  <project name="prebuilts.gcc-arm-10.3-aarch64-none-linux-gnu" path="prebuilts/gcc/linux-x86/aarch64/gcc-arm-10.3-2021.07-x86_64-aarch64-none-linux-gnu" clone-depth="1" />
+  <project name="prebuilts.gcc-arm-10.3-arm-none-linux-gnueabihf" path="prebuilts/gcc/linux-x86/arm/gcc-arm-10.3-2021.07-x86_64-arm-none-linux-gnueabihf" clone-depth="1" />
+  <project name="prebuilts.gcc-arm-none-eabi-10-q4-linux" path="prebuilts/gcc/linux-x86/arm/gcc-arm-none-eabi-10-2020-q4-major-x86_64-linux" clone-depth="1" />
+  <project name="rkbin" path="rkbin" clone-depth="1" />
+  <project name="external.rknn-llm" path="external/rknn-llm" clone-depth="1" />
+  <project name="external.rknn-toolkit2" path="external/rknn-toolkit2" clone-depth="1" />
+  <project name="external.rknpu2" path="external/rknpu2" clone-depth="1" />
+  <project name="docs.rtt-docs" path="docs/rtt-docs" clone-depth="1" />
+  <project name="rtos" path="rtos" clone-depth="1" />
+  <project name="rtos.applications.rtthread-apps" path="rtos/applications/rtthread-apps" clone-depth="1" />
+  <project name="ubuntu" path="ubuntu" clone-depth="1" />
+</manifest>
