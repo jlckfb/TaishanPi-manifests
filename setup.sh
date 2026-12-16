@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # The wiki installer passes TSPI_MANIFEST_URL to this script using bash -c.
 set -euo pipefail
-branch=linux/tspi-4m-261127
+branch=linux/tspi-4-261127
 url=${TSPI_MANIFEST_URL:-https://github.com/jlckfb/TaishanPi-manifests.git}
 sdk="$PWD/TaishanPi-4M-Linux"
 export REPO_URL=https://cnb.cool/jlckfb/git-repo REPO_REV=main
