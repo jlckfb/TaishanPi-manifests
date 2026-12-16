@@ -27,7 +27,7 @@ curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install | 
 
 ### TaishanPi-4M (RK3588)
 
-Run the installer as a regular user. Follow the prompts to install build dependencies and sync the SDK into `./TaishanPi-4M-Linux`.
+Run the installer as a regular user. Follow the prompts to install build dependencies and sync the SDK into `./TaishanPi-4-Linux`.
 
 ```bash
 # Linux SDK (Buildroot, Debian, Ubuntu 24.04 Server or GNOME)
@@ -114,7 +114,7 @@ Install Git LFS before syncing the 4M SDK.
 ```bash
 sudo apt-get install -y git-lfs
 git lfs install
-mkdir -p ~/TaishanPi-4M-Linux && cd ~/TaishanPi-4M-Linux
+mkdir -p ~/TaishanPi-4-Linux && cd ~/TaishanPi-4-Linux
 repo init -u https://github.com/jlckfb/TaishanPi-manifests.git -b linux/tspi-4-261127 --manifest-depth=1 --depth=1 --no-clone-bundle --git-lfs
 repo sync -c --no-clone-bundle -j4
 ```

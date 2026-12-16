@@ -6,6 +6,8 @@
 #   curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install \
 #       | bash -s -- -b linux/tspi-3-260402     -m gitee
 #   curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install \
+#       | bash -s -- -b linux/tspi-4-261127     -m github
+#   curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install \
 #       | bash -s -- -b android14/tspi-3-260416 -m github
 ###############################################################################
 
@@ -34,6 +36,7 @@ usage() {
     echo ""
     echo "Examples:"
     echo "  bash -s -- -b linux/tspi-3-260402     -m gitee"
+    echo "  bash -s -- -b linux/tspi-4-261127     -m github"
     echo "  bash -s -- -b android14/tspi-3-260416 -m github"
     exit 0
 }
