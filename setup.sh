@@ -154,10 +154,10 @@ check_system() {
 install_dependencies() {
     local -a packages=(
         mount util-linux bash-completion vim sudo locales tzdata time rsync bc
-        python3 python3-pip python2 whiptail python3-requests python3-pyelftools
+        python3 python-is-python3 python3-pip python2 whiptail python3-requests python3-pyelftools
         build-essential crossbuild-essential-arm64 ccache git git-lfs openssh-client
         make gcc g++ ruby openjdk-11-jdk libssl-dev liblz4-tool expect patchelf
-        chrpath gawk texinfo diffstat binfmt-support qemu-user-static bison flex
+        chrpath gawk texinfo diffstat binfmt-support qemu-user-static kmod bison flex
         fakeroot cmake unzip device-tree-compiler libncurses-dev net-tools u-boot-tools
         dpkg-dev libgmp-dev libmpc-dev binutils libelf-dev curl pv devscripts equivs
         software-properties-common linux-headers-generic gcc-aarch64-linux-gnu
