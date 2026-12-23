@@ -9,6 +9,8 @@
 #       | bash -s -- -b linux/tspi-4-261127     -m github
 #   curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install \
 #       | bash -s -- -b android14/tspi-3-260416 -m github
+#   curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install \
+#       | bash -s -- -b android14/tspi-4-261126 -m github
 ###############################################################################
 
 set -uo pipefail
@@ -30,14 +32,15 @@ usage() {
     echo "Options:"
     echo "  -b <branch>         Manifest branch (required)"
     echo "  -m <github|gitee>   Manifest source (required)"
-    echo "                        github - International network"
-    echo "                        gitee  - China network (recommended for CN users)"
+    echo "                        github - GitHub (use for TaishanPi-4M Android 14)"
+    echo "                        gitee  - Gitee (mirrored branches only)"
     echo "  -h                  Show this help"
     echo ""
     echo "Examples:"
     echo "  bash -s -- -b linux/tspi-3-260402     -m gitee"
     echo "  bash -s -- -b linux/tspi-4-261127     -m github"
     echo "  bash -s -- -b android14/tspi-3-260416 -m github"
+    echo "  bash -s -- -b android14/tspi-4-261126 -m github"
     exit 0
 }
 
@@ -58,8 +61,6 @@ fi
 
 if [[ -z "$MANIFEST_SOURCE" ]]; then
     echo -e "${RED}[ERR] Missing required option: -m <github|gitee>${NC}"
-    echo -e "${RED}      China users should use: -m gitee${NC}"
-    echo -e "${RED}      Other users  should use: -m github${NC}"
     echo ""
     usage
 fi

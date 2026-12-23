@@ -25,13 +25,26 @@ curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install | 
 curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install | bash -s -- -b android14/tspi-3-260416 -m github
 ```
 
+> 中国用户网络访问 GitHub 不稳定时，将 `-m github` 替换为 `-m gitee` 即可走 Gitee 镜像。
+
 ### TaishanPi-4M (RK3588)
 
-Run the installer as a regular user. Follow the prompts to install build dependencies and sync the SDK into `./TaishanPi-4-Linux`.
+Run one of the following commands as a regular user from a directory outside any existing SDK checkout. The installer checks build dependencies and creates `./TaishanPi-4-Linux` or `./TaishanPi-4-Android14`.
 
 ```bash
 # Linux SDK (Buildroot, Debian, Ubuntu 24.04 Server or GNOME)
 curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install | bash -s -- -b linux/tspi-4-261127 -m github
+
+# Android 14 SDK
+curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install | bash -s -- -b android14/tspi-4-261126 -m github
+```
+
+For the first 4M Android 14 release, use `-m github` for the manifest. The installer downloads source code and Git LFS objects from CNB without a CNB account. To resume an interrupted download, rerun the same command from the same parent directory.
+
+To download the 4M Android 14 sources without installing build packages, set `TSPI_SOURCE_ONLY=1` on the `bash` command. The installer still checks and installs missing download tools.
+
+```bash
+curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install | TSPI_SOURCE_ONLY=1 bash -s -- -b android14/tspi-4-261126 -m github
 ```
 
 > 中国用户网络访问 GitHub 不稳定时，将 `-m github` 替换为 `-m gitee` 即可走 Gitee 镜像。
@@ -57,7 +70,8 @@ curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install | 
 | Component | Requirement |
 |-----------|-------------|
 | **OS** | Ubuntu 22.04 LTS (x86_64) |
-| **Storage** | ~25GB for the source checkout, plus space for build output |
+| **Storage** | Linux: ~25GB for source, plus build output. Android 14: the installer requires 150 GiB free for a fresh checkout. Allow 400 GiB including build output. |
+| **CPU and RAM** | For Android 14, 16 cores and 32 GB RAM are recommended. |
 | **Tools** | Git, Git LFS, Python 3, GnuPG and curl |
 | **Network** | Stable internet connection |
 
@@ -70,6 +84,7 @@ curl -fsSL https://wiki.lckfb.com/storage/scripts/TaishanPi-manifests/install | 
 | **Linux** | TaishanPi-3 | `linux/tspi-3-260402` | ~30GB | 120GB+ | [cnb.cool](https://cnb.cool/TaishanPi-3-Rockchip-Linux) |
 | **Android 14** | TaishanPi-3 | `android14/tspi-3-260416` | ~100GB | 300GB+ | [cnb.cool](https://cnb.cool/TaishanPi-3-Rockchip-Android) |
 | **Linux** | TaishanPi-4M | `linux/tspi-4-261127` | ~7.4GB | ~25GB + build output | [cnb.cool](https://cnb.cool/TaishanPi-4-Rockchip-Linux) |
+| **Android 14** | TaishanPi-4M | `android14/tspi-4-261126` | 25–55 GiB estimated | 400 GiB recommended | [cnb.cool](https://cnb.cool/TaishanPi-4-Rockchip-Android) |
 
 ---
 
@@ -119,9 +134,34 @@ repo init -u https://github.com/jlckfb/TaishanPi-manifests.git -b linux/tspi-4-2
 repo sync -c --no-clone-bundle -j4
 ```
 
-> 中国用户可将 `repo init -u` 后的 URL 替换为 `https://gitee.com/taishanpi/TaishanPi-manifests.git`。
+**TaishanPi-4M Android 14 SDK:**
+
+Start outside any existing SDK checkout. These commands create a new directory, sync the sources, then fetch and verify the three Git LFS files. To resume an interrupted sync, enter `TaishanPi-4-Android14` and repeat the commands from `repo sync` onward, including `GIT_LFS_SKIP_SMUDGE=1`.
+
+```bash
+sudo apt-get install -y git-lfs
+git lfs install
+(
+  set -e
+  mkdir TaishanPi-4-Android14
+  cd TaishanPi-4-Android14
+  repo init -u https://github.com/jlckfb/TaishanPi-manifests.git \
+    -b android14/tspi-4-261126 \
+    --repo-url=https://cnb.cool/jlckfb/git-repo --repo-rev=refs/tags/v2.62 \
+    --manifest-depth=1 --depth=1 --git-lfs --no-clone-bundle
+  GIT_LFS_SKIP_SMUDGE=1 repo sync -c --no-manifest-update --no-tags --no-clone-bundle -j4
+  git -C prebuilts/module_sdk/art lfs pull cnb
+  git -C packages/modules/Virtualization lfs pull cnb
+  git -C prebuilts/module_sdk/art lfs fsck
+  git -C packages/modules/Virtualization lfs fsck
+)
+```
+
+> 已同步到 Gitee 的分支可将 `repo init -u` 的 URL 替换为 `https://gitee.com/taishanpi/TaishanPi-manifests.git`。
 
 ### 3. Fetch LFS files (if needed)
+
+Skip this step for TaishanPi-4M Android 14. The commands above already fetch its LFS objects.
 
 ```bash
 # Install git-lfs if not already installed
@@ -142,7 +182,8 @@ TaishanPi-manifests/
 ├── main                         # Bootstrap script + README
 ├── linux/tspi-3-260402          # Linux SDK manifest + setup script
 ├── linux/tspi-4-261127          # Linux SDK manifest + setup script
-└── android14/tspi-3-260416      # Android 14 SDK manifest + setup script
+├── android14/tspi-3-260416      # Android 14 SDK manifest + setup script
+└── android14/tspi-4-261126      # Android 14 SDK manifest + setup script
 ```
 
 Each SDK branch contains:
@@ -159,6 +200,7 @@ Examples:
 - `linux/tspi-3-260402` - Linux SDK for TaishanPi-3, released 2026-04-02
 - `linux/tspi-4-261127` - Linux SDK for TaishanPi-4M, released 2026-11-27
 - `android14/tspi-3-260416` - Android 14 SDK for TaishanPi-3, released 2026-04-16
+- `android14/tspi-4-261126` - Android 14 SDK for TaishanPi-4M, based on the 2026-11-26 source snapshot
 
 ---
 
